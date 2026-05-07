@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedix - MongoDB</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef3f8;
+      color: #17233d;
+    }
+
+    header {
+      background: linear-gradient(135deg, #173f73, #214d83);
+      color: white;
+      padding: 32px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #dbe8f5;
+    }
+
+    main {
+      padding: 32px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      padding: 12px;
+      border: 1px solid #d7e0ea;
+      border-radius: 12px;
+      min-width: 280px;
+      font-size: 14px;
+    }
+
+    button, .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #ff7043;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #173f73;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #d9534f;
+      color: white;
+    }
+
+    .pedido-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status {
+      background: #fff0e8;
+      color: #ff7043;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .label {
+      color: #607089;
+      font-size: 13px;
+    }
+
+    .value {
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Pedix - MongoDB</h1>
+    <p>Interface de consulta e operações CRUD para documentos NoSQL</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <form method="GET" action="/" class="top-actions">
+        <input 
+          type="text" 
+          name="busca" 
+          placeholder="Buscar por cliente, status, garçom ou item"
+          value="<%= busca %>"
+        >
+        <button class="btn-secondary" type="submit">Buscar</button>
+        <a class="btn btn-primary" href="/novo">Cadastrar novo pedido</a>
+      </form>
+    </div>
+
+    <% pedidos.forEach(pedido => { %>
+      <div class="card">
+        <div class="pedido-header">
+          <h2>Pedido #<%= pedido.idPedido %></h2>
+          <span class="status"><%= pedido.status %></span>
+        </div>
+
+        <div class="grid">
+          <div>
+            <div class="label">Cliente</div>
+            <div class="value"><%= pedido.cliente?.nome %></div>
+          </div>
+
+          <div>
+            <div class="label">Garçom</div>
+            <div class="value"><%= pedido.garcom?.nome %></div>
+          </div>
+
+          <div>
+            <div class="label">Mesa</div>
+            <div class="value"><%= pedido.mesa?.numero %></div>
+          </div>
+
+          <div>
+            <div class="label">Item</div>
+            <div class="value"><%= pedido.itens?.[0]?.itemCardapio?.nome %></div>
+          </div>
+
+          <div>
+            <div class="label">Total</div>
+            <div class="value">R$ <%= pedido.total %></div>
+          </div>
+
+          <div>
+            <div class="label">Observação</div>
+            <div class="value"><%= pedido.observacao %></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-secondary" href="/editar/<%= pedido._id %>">Editar</a>
+
+          <form method="POST" action="/excluir/<%= pedido._id %>">
+            <button class="btn-danger" type="submit">Excluir</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </main>
+</body>
+</html>

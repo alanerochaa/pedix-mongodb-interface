@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Novo Pedido - Pedix</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef3f8;
+      color: #17233d;
+    }
+
+    header {
+      background: linear-gradient(135deg, #173f73, #214d83);
+      color: white;
+      padding: 32px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #dbe8f5;
+    }
+
+    main {
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 700px;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: span 2;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #173f73;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d7e0ea;
+      border-radius: 12px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #ff7043;
+      box-shadow: 0 0 0 3px rgba(255,112,67,0.15);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    select {
+      background: white;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+    }
+
+    button, .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.2s;
+    }
+
+    button:hover, .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #ff7043;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #173f73;
+      color: white;
+    }
+
+    .required {
+      color: #ff7043;
+    }
+
+    small {
+      color: #607089;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Cadastrar Pedido</h1>
+    <p>Inserção de documentos JSON/BSON no MongoDB</p>
+  </header>
+
+  <main>
+    <div class="card">
+
+      <form method="POST" action="/novo">
+
+        <div class="grid">
+
+          <div>
+            <label>ID do pedido <span class="required">*</span></label>
+            <input 
+              name="pedidoId"
+              type="number"
+              placeholder="Ex: 11"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Status <span class="required">*</span></label>
+
+            <select name="status" required>
+              <option value="">Selecione um status</option>
+              <option value="EM_PREPARO">EM_PREPARO</option>
+              <option value="PRONTO">PRONTO</option>
+              <option value="ENTREGUE">ENTREGUE</option>
+              <option value="FINALIZADO">FINALIZADO</option>
+              <option value="CANCELADO">CANCELADO</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Nome do cliente <span class="required">*</span></label>
+            <input 
+              name="clienteNome"
+              placeholder="Nome do cliente"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Telefone <span class="required">*</span></label>
+            <input 
+              name="clienteTelefone"
+              type="tel"
+              placeholder="11999999999"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Forma de pagamento</label>
+
+            <select name="formaPagamento">
+              <option value="">Selecione</option>
+              <option value="PIX">PIX</option>
+              <option value="CREDITO">CRÉDITO</option>
+              <option value="DEBITO">DÉBITO</option>
+              <option value="DINHEIRO">DINHEIRO</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Total <span class="required">*</span></label>
+            <input 
+              name="total"
+              type="number"
+              step="0.01"
+              placeholder="45.90"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Taxa de serviço</label>
+            <input 
+              name="taxaServico"
+              type="number"
+              step="0.01"
+              placeholder="5"
+            >
+          </div>
+
+          <div>
+            <label>Nome do item <span class="required">*</span></label>
+            <input 
+              name="itemNome"
+              placeholder="Pizza Calabresa"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Quantidade <span class="required">*</span></label>
+            <input 
+              name="quantidade"
+              type="number"
+              placeholder="2"
+              required
+            >
+          </div>
+
+          <div>
+            <label>Preço unitário <span class="required">*</span></label>
+            <input 
+              name="precoUnitario"
+              type="number"
+              step="0.01"
+              placeholder="22.95"
+              required
+            >
+          </div>
+
+          <div class="full">
+            <label>Observação <span class="required">*</span></label>
+            <textarea 
+              name="observacao"
+              placeholder="Digite observações do pedido"
+              required
+            ></textarea>
+          </div>
+
+        </div>
+
+        <small>
+          Campos com * são obrigatórios.
+        </small>
+
+        <div class="actions">
+          <button class="btn-primary" type="submit">
+            Salvar pedido
+          </button>
+
+          <a class="btn btn-secondary" href="/">
+            Voltar
+          </a>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+
+</body>
+</html>
