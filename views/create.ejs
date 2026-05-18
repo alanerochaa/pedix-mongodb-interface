@@ -15,21 +15,22 @@
     header {
       background: linear-gradient(135deg, #173f73, #214d83);
       color: white;
-      padding: 32px;
+      padding: 18px 28px;
     }
 
     header h1 {
       margin: 0;
-      font-size: 32px;
+      font-size: 22px;
     }
 
     header p {
-      margin-top: 8px;
+      margin-top: 4px;
       color: #dbe8f5;
+      font-size: 13px;
     }
 
     main {
-      padding: 32px;
+      padding: 18px;
       display: flex;
       justify-content: center;
     }
@@ -37,16 +38,16 @@
     .card {
       background: white;
       width: 100%;
-      max-width: 700px;
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      max-width: 680px;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
     }
 
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 12px 16px;
     }
 
     .full {
@@ -56,28 +57,22 @@
     label {
       display: block;
       font-weight: bold;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: #173f73;
+      font-size: 13px;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 13px;
+      padding: 9px 10px;
       border: 1px solid #d7e0ea;
-      border-radius: 12px;
-      font-size: 14px;
+      border-radius: 10px;
+      font-size: 13px;
       box-sizing: border-box;
-      transition: 0.2s;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: #ff7043;
-      box-shadow: 0 0 0 3px rgba(255,112,67,0.15);
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 60px;
       resize: vertical;
     }
 
@@ -86,25 +81,20 @@
     }
 
     .actions {
-      margin-top: 24px;
+      margin-top: 12px;
       display: flex;
-      gap: 12px;
+      gap: 8px;
     }
 
     button, .btn {
       border: none;
-      border-radius: 12px;
-      padding: 12px 18px;
+      border-radius: 10px;
+      padding: 8px 12px;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
-      transition: 0.2s;
-    }
-
-    button:hover, .btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      font-size: 12px;
     }
 
     .btn-primary {
@@ -122,8 +112,20 @@
     }
 
     small {
+      display: block;
+      margin-top: 10px;
       color: #607089;
-      font-size: 12px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: span 1;
+      }
     }
   </style>
 </head>
@@ -144,17 +146,11 @@
 
           <div>
             <label>ID do pedido <span class="required">*</span></label>
-            <input 
-              name="pedidoId"
-              type="number"
-              placeholder="Ex: 11"
-              required
-            >
+            <input name="pedidoId" type="number" placeholder="Ex: 11" required>
           </div>
 
           <div>
             <label>Status <span class="required">*</span></label>
-
             <select name="status" required>
               <option value="">Selecione um status</option>
               <option value="EM_PREPARO">EM_PREPARO</option>
@@ -167,26 +163,16 @@
 
           <div>
             <label>Nome do cliente <span class="required">*</span></label>
-            <input 
-              name="clienteNome"
-              placeholder="Nome do cliente"
-              required
-            >
+            <input name="clienteNome" placeholder="Nome do cliente" required>
           </div>
 
           <div>
             <label>Telefone <span class="required">*</span></label>
-            <input 
-              name="clienteTelefone"
-              type="tel"
-              placeholder="11999999999"
-              required
-            >
+            <input name="clienteTelefone" type="tel" placeholder="11999999999" required>
           </div>
 
           <div>
             <label>Forma de pagamento</label>
-
             <select name="formaPagamento">
               <option value="">Selecione</option>
               <option value="PIX">PIX</option>
@@ -198,69 +184,37 @@
 
           <div>
             <label>Total <span class="required">*</span></label>
-            <input 
-              name="total"
-              type="number"
-              step="0.01"
-              placeholder="45.90"
-              required
-            >
+            <input name="total" type="number" step="0.01" placeholder="45.90" required>
           </div>
 
           <div>
             <label>Taxa de serviço</label>
-            <input 
-              name="taxaServico"
-              type="number"
-              step="0.01"
-              placeholder="5"
-            >
+            <input name="taxaServico" type="number" step="0.01" placeholder="5">
           </div>
 
           <div>
             <label>Nome do item <span class="required">*</span></label>
-            <input 
-              name="itemNome"
-              placeholder="Pizza Calabresa"
-              required
-            >
+            <input name="itemNome" placeholder="Pizza Calabresa" required>
           </div>
 
           <div>
             <label>Quantidade <span class="required">*</span></label>
-            <input 
-              name="quantidade"
-              type="number"
-              placeholder="2"
-              required
-            >
+            <input name="quantidade" type="number" placeholder="2" required>
           </div>
 
           <div>
             <label>Preço unitário <span class="required">*</span></label>
-            <input 
-              name="precoUnitario"
-              type="number"
-              step="0.01"
-              placeholder="22.95"
-              required
-            >
+            <input name="precoUnitario" type="number" step="0.01" placeholder="22.95" required>
           </div>
 
           <div class="full">
             <label>Observação <span class="required">*</span></label>
-            <textarea 
-              name="observacao"
-              placeholder="Digite observações do pedido"
-              required
-            ></textarea>
+            <textarea name="observacao" placeholder="Digite observações do pedido" required></textarea>
           </div>
 
         </div>
 
-        <small>
-          Campos com * são obrigatórios.
-        </small>
+        <small>Campos com * são obrigatórios.</small>
 
         <div class="actions">
           <button class="btn-primary" type="submit">

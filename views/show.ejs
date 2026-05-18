@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Visualizar Pedido - Pedix</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef3f8;
+      color: #17233d;
+    }
+
+    header {
+      background: linear-gradient(135deg, #173f73, #214d83);
+      color: white;
+      padding: 18px 28px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    header p {
+      margin-top: 4px;
+      color: #dbe8f5;
+      font-size: 13px;
+    }
+
+    main {
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 760px;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .section h2 {
+      color: #173f73;
+      font-size: 16px;
+      border-bottom: 1px solid #d7e0ea;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .label {
+      color: #607089;
+      font-size: 11px;
+    }
+
+    .value {
+      font-weight: bold;
+      margin-top: 2px;
+      font-size: 12px;
+    }
+
+    .status {
+      background: #fff0e8;
+      color: #ff7043;
+      padding: 6px 10px;
+      border-radius: 18px;
+      font-weight: bold;
+      display: inline-block;
+      font-size: 11px;
+    }
+
+    .item-card {
+      background: #f8fafc;
+      border: 1px solid #d7e0ea;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 12px;
+    }
+
+    .btn-secondary {
+      background: #173f73;
+      color: white;
+    }
+
+    .btn-primary {
+      background: #ff7043;
+      color: white;
+    }
+
+    p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    @media (max-width: 700px) {
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Visualizar Pedido</h1>
+    <p>Consulta detalhada do documento armazenado no MongoDB</p>
+  </header>
+
+  <main>
+
+    <div class="card">
+
+      <div class="section">
+
+        <h2>
+          Pedido #<%= pedido.idPedido || pedido._id %>
+        </h2>
+
+        <span class="status">
+          <%= pedido.status %>
+        </span>
+
+      </div>
+
+      <div class="section">
+
+        <h2>Dados do Cliente</h2>
+
+        <div class="grid">
+
+          <div>
+            <div class="label">Nome</div>
+
+            <div class="value">
+              <%= pedido.cliente?.nome || "Não informado" %>
+            </div>
+          </div>
+
+          <div>
+            <div class="label">Telefone</div>
+
+            <div class="value">
+              <%= pedido.cliente?.telefone || "Não informado" %>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <h2>Dados Operacionais</h2>
+
+        <div class="grid">
+
+          <div>
+            <div class="label">Garçom</div>
+
+            <div class="value">
+              <%= pedido.garcom?.nome || "Não informado" %>
+            </div>
+          </div>
+
+          <div>
+            <div class="label">Mesa</div>
+
+            <div class="value">
+              <%= pedido.mesa?.numero || "Não informado" %>
+            </div>
+          </div>
+
+          <div>
+            <div class="label">Status da Mesa</div>
+
+            <div class="value">
+              <%= pedido.mesa?.status || "Não informado" %>
+            </div>
+          </div>
+
+          <div>
+            <div class="label">QR Code</div>
+
+            <div class="value">
+              <%= pedido.mesa?.qrCode || "Não informado" %>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <h2>Resumo Financeiro</h2>
+
+        <div class="grid">
+
+          <div>
+            <div class="label">Total</div>
+
+            <div class="value">
+              R$ <%= pedido.total || 0 %>
+            </div>
+          </div>
+
+          <div>
+            <div class="label">Forma de pagamento</div>
+
+            <div class="value">
+              <%= pedido.formaPagamento || "Não informado" %>
+            </div>
+          </div>
+
+          <div>
+            <div class="label">Status da comanda</div>
+
+            <div class="value">
+              <%= pedido.comanda?.status || "Não informado" %>
+            </div>
+          </div>
+
+          <div>
+            <div class="label">Tipo do pedido</div>
+
+            <div class="value">
+              <%= pedido.comanda?.tipoPedido || "Não informado" %>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="section">
+
+        <h2>Itens do Pedido</h2>
+
+        <% if (pedido.itens && pedido.itens.length > 0) { %>
+
+          <% pedido.itens.forEach(item => { %>
+
+            <div class="item-card">
+
+              <div class="grid">
+
+                <div>
+                  <div class="label">Item</div>
+
+                  <div class="value">
+                    <%= item.itemCardapio?.nome || "Não informado" %>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="label">Categoria</div>
+
+                  <div class="value">
+                    <%= item.itemCardapio?.categoria?.nome || "Não informado" %>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="label">Quantidade</div>
+
+                  <div class="value">
+                    <%= item.quantidade || 0 %>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="label">Preço unitário</div>
+
+                  <div class="value">
+                    R$ <%= item.precoUnitario || 0 %>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="label">Subtotal</div>
+
+                  <div class="value">
+                    R$ <%= item.subtotal || 0 %>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          <% }) %>
+
+        <% } else { %>
+
+          <p>Nenhum item encontrado.</p>
+
+        <% } %>
+
+      </div>
+
+      <div class="section">
+
+        <h2>Observação</h2>
+
+        <p>
+          <%= pedido.observacao || "Nenhuma observação informada." %>
+        </p>
+
+      </div>
+
+      <div class="actions">
+
+        <a class="btn btn-secondary" href="/">
+          Voltar
+        </a>
+
+        <a class="btn btn-primary" href="/editar/<%= pedido._id %>">
+          Editar pedido
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

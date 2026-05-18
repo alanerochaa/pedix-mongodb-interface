@@ -15,54 +15,56 @@
     header {
       background: linear-gradient(135deg, #173f73, #214d83);
       color: white;
-      padding: 32px;
+      padding: 18px 28px;
     }
 
     header h1 {
       margin: 0;
-      font-size: 34px;
+      font-size: 22px;
     }
 
     header p {
-      margin-top: 8px;
+      margin-top: 4px;
       color: #dbe8f5;
+      font-size: 13px;
     }
 
     main {
-      padding: 32px;
+      padding: 14px;
     }
 
     .card {
       background: white;
-      border-radius: 22px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
     }
 
     .top-actions {
       display: flex;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     input {
-      padding: 12px;
+      padding: 8px 10px;
       border: 1px solid #d7e0ea;
-      border-radius: 12px;
-      min-width: 280px;
-      font-size: 14px;
+      border-radius: 10px;
+      min-width: 260px;
+      font-size: 12px;
     }
 
     button, .btn {
       border: none;
-      border-radius: 12px;
-      padding: 12px 18px;
+      border-radius: 10px;
+      padding: 8px 12px;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
+      font-size: 12px;
     }
 
     .btn-primary {
@@ -80,53 +82,159 @@
       color: white;
     }
 
+    .btn-view {
+      background: #2f80ed;
+      color: white;
+    }
+
+    .total-pedidos {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 5px solid #173f73;
+      font-size: 13px;
+    }
+
+    .total-pedidos span {
+      background: #173f73;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .btn-pedidos {
+      background: #173f73;
+      color: white;
+    }
+
+    .lista-pedidos {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .pedido-item-dropdown {
+      background: #f8fafc;
+      border: 1px solid #d7e0ea;
+      border-radius: 12px;
+      padding: 10px;
+      text-decoration: none;
+      color: #17233d;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+    }
+
+    .pedido-item-dropdown:hover {
+      background: #eef3f8;
+    }
+
+    .resultado-busca {
+      border-left: 5px solid #ff7043;
+      font-size: 13px;
+    }
+
+    .pedidos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .pedido-card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     .pedido-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .pedido-header h2 {
+      margin: 0;
+      font-size: 14px;
     }
 
     .status {
       background: #fff0e8;
       color: #ff7043;
-      padding: 8px 14px;
-      border-radius: 20px;
+      padding: 5px 9px;
+      border-radius: 18px;
       font-weight: bold;
-      font-size: 13px;
+      font-size: 10px;
+      white-space: nowrap;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 16px;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 10px;
     }
 
     .label {
       color: #607089;
-      font-size: 13px;
+      font-size: 10px;
     }
 
     .value {
       font-weight: bold;
-      margin-top: 4px;
+      margin-top: 1px;
+      font-size: 12px;
     }
 
     .actions {
-      margin-top: 18px;
+      margin-top: 6px;
       display: flex;
-      gap: 10px;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #607089;
+      padding: 24px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        padding: 12px;
+      }
+
+      .total-pedidos {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      input {
+        min-width: 100%;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <header>
     <h1>Pedix - MongoDB</h1>
     <p>Interface de consulta e operações CRUD para documentos NoSQL</p>
   </header>
 
   <main>
+
     <div class="card">
       <form method="GET" action="/" class="top-actions">
         <input 
@@ -134,60 +242,169 @@
           name="busca" 
           placeholder="Buscar por cliente, status, garçom ou item"
           value="<%= busca %>"
+          autocomplete="off"
         >
-        <button class="btn-secondary" type="submit">Buscar</button>
-        <a class="btn btn-primary" href="/novo">Cadastrar novo pedido</a>
+
+        <button class="btn-secondary" type="submit">
+          Buscar
+        </button>
+
+        <a class="btn btn-primary" href="/novo">
+          Cadastrar novo pedido
+        </a>
       </form>
     </div>
 
-    <% pedidos.forEach(pedido => { %>
-      <div class="card">
-        <div class="pedido-header">
-          <h2>Pedido #<%= pedido.idPedido %></h2>
-          <span class="status"><%= pedido.status %></span>
-        </div>
+    <div class="card total-pedidos">
+      <strong>Total de pedidos cadastrados:</strong>
+      <span><%= totalPedidos %></span>
+    </div>
 
-        <div class="grid">
-          <div>
-            <div class="label">Cliente</div>
-            <div class="value"><%= pedido.cliente?.nome %></div>
-          </div>
+    <div class="card">
+      <button class="btn-pedidos" onclick="togglePedidos()">
+        Pedidos ▼
+      </button>
 
-          <div>
-            <div class="label">Garçom</div>
-            <div class="value"><%= pedido.garcom?.nome %></div>
-          </div>
+      <div id="listaPedidos" class="lista-pedidos">
+        <% pedidos.forEach(pedido => { %>
 
-          <div>
-            <div class="label">Mesa</div>
-            <div class="value"><%= pedido.mesa?.numero %></div>
-          </div>
+          <a href="#pedido-<%= pedido._id %>" class="pedido-item-dropdown">
+            <strong>Pedido #<%= pedido.idPedido %></strong>
 
-          <div>
-            <div class="label">Item</div>
-            <div class="value"><%= pedido.itens?.[0]?.itemCardapio?.nome %></div>
-          </div>
+            <span>
+              Cliente: <strong><%= pedido.cliente?.nome || "Não informado" %></strong>
+            </span>
 
-          <div>
-            <div class="label">Total</div>
-            <div class="value">R$ <%= pedido.total %></div>
-          </div>
+            <span>
+              Item: <strong><%= pedido.itens?.[0]?.itemCardapio?.nome || "Não informado" %></strong>
+            </span>
 
-          <div>
-            <div class="label">Observação</div>
-            <div class="value"><%= pedido.observacao %></div>
-          </div>
-        </div>
+            <span>
+              Status: <strong><%= pedido.status || "Não informado" %></strong>
+            </span>
+          </a>
 
-        <div class="actions">
-          <a class="btn btn-secondary" href="/editar/<%= pedido._id %>">Editar</a>
-
-          <form method="POST" action="/excluir/<%= pedido._id %>">
-            <button class="btn-danger" type="submit">Excluir</button>
-          </form>
-        </div>
+        <% }) %>
       </div>
-    <% }) %>
+    </div>
+
+    <% if (busca && busca.trim() !== "") { %>
+      <div class="card resultado-busca">
+        <strong>Resultado da busca:</strong>
+
+        Foram encontrados 
+        <strong><%= pedidos.length %></strong>
+        pedido(s) para:
+
+        <strong>"<%= busca %>"</strong>
+      </div>
+    <% } %>
+
+    <% if (pedidos.length === 0) { %>
+      <div class="card empty-message">
+        Nenhum pedido encontrado.
+      </div>
+    <% } %>
+
+    <div class="pedidos-grid">
+
+      <% pedidos.forEach(pedido => { %>
+
+        <div class="card pedido-card" id="pedido-<%= pedido._id %>">
+
+          <div>
+            <div class="pedido-header">
+              <h2>Pedido #<%= pedido.idPedido %></h2>
+
+              <span class="status">
+                <%= pedido.status %>
+              </span>
+            </div>
+
+            <div class="grid">
+
+              <div>
+                <div class="label">Cliente</div>
+                <div class="value">
+                  <%= pedido.cliente?.nome || "Não informado" %>
+                </div>
+              </div>
+
+              <div>
+                <div class="label">Garçom</div>
+                <div class="value">
+                  <%= pedido.garcom?.nome || "Não informado" %>
+                </div>
+              </div>
+
+              <div>
+                <div class="label">Mesa</div>
+                <div class="value">
+                  <%= pedido.mesa?.numero || "Não informado" %>
+                </div>
+              </div>
+
+              <div>
+                <div class="label">Item</div>
+                <div class="value">
+                  <%= pedido.itens?.[0]?.itemCardapio?.nome || "Não informado" %>
+                </div>
+              </div>
+
+              <div>
+                <div class="label">Total</div>
+                <div class="value">
+                  R$ <%= pedido.total || 0 %>
+                </div>
+              </div>
+
+              <div>
+                <div class="label">Observação</div>
+                <div class="value">
+                  <%= pedido.observacao || "Sem observações" %>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="actions">
+
+            <a class="btn btn-view" href="/visualizar/<%= pedido._id %>">
+              Visualizar
+            </a>
+
+            <a class="btn btn-secondary" href="/editar/<%= pedido._id %>">
+              Editar
+            </a>
+
+            <form method="POST" action="/excluir/<%= pedido._id %>">
+              <button class="btn-danger" type="submit">
+                Excluir
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+
+      <% }) %>
+
+    </div>
+
   </main>
+
+  <script>
+    function togglePedidos() {
+      const lista = document.getElementById("listaPedidos");
+
+      if (lista.style.display === "flex") {
+        lista.style.display = "none";
+      } else {
+        lista.style.display = "flex";
+      }
+    }
+  </script>
+
 </body>
 </html>
