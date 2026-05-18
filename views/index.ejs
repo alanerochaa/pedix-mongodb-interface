@@ -209,6 +209,7 @@
     }
 
     @media (max-width: 700px) {
+
       main {
         padding: 12px;
       }
@@ -222,6 +223,7 @@
       input {
         min-width: 100%;
       }
+
     }
   </style>
 </head>
@@ -236,7 +238,9 @@
   <main>
 
     <div class="card">
+
       <form method="GET" action="/" class="top-actions">
+
         <input 
           type="text" 
           name="busca" 
@@ -252,44 +256,66 @@
         <a class="btn btn-primary" href="/novo">
           Cadastrar novo pedido
         </a>
+
       </form>
+
     </div>
 
     <div class="card total-pedidos">
+
       <strong>Total de pedidos cadastrados:</strong>
+
       <span><%= totalPedidos %></span>
+
     </div>
 
     <div class="card">
+
       <button class="btn-pedidos" onclick="togglePedidos()">
         Pedidos ▼
       </button>
 
       <div id="listaPedidos" class="lista-pedidos">
+
         <% pedidos.forEach(pedido => { %>
 
           <a href="#pedido-<%= pedido._id %>" class="pedido-item-dropdown">
+
             <strong>Pedido #<%= pedido.idPedido %></strong>
 
             <span>
-              Cliente: <strong><%= pedido.cliente?.nome || "Não informado" %></strong>
+              Cliente:
+              <strong>
+                <%= pedido.cliente?.nome || "Não informado" %>
+              </strong>
             </span>
 
             <span>
-              Item: <strong><%= pedido.itens?.[0]?.itemCardapio?.nome || "Não informado" %></strong>
+              Item:
+              <strong>
+                <%= pedido.itens?.[0]?.itemCardapio?.nome || "Não informado" %>
+              </strong>
             </span>
 
             <span>
-              Status: <strong><%= pedido.status || "Não informado" %></strong>
+              Status:
+              <strong>
+                <%= pedido.status || "Não informado" %>
+              </strong>
             </span>
+
           </a>
 
         <% }) %>
+
       </div>
+
     </div>
 
     <% if (busca && busca.trim() !== "") { %>
+
       <div class="card resultado-busca">
+
         <strong>Resultado da busca:</strong>
 
         Foram encontrados 
@@ -297,13 +323,17 @@
         pedido(s) para:
 
         <strong>"<%= busca %>"</strong>
+
       </div>
+
     <% } %>
 
     <% if (pedidos.length === 0) { %>
+
       <div class="card empty-message">
         Nenhum pedido encontrado.
       </div>
+
     <% } %>
 
     <div class="pedidos-grid">
@@ -313,18 +343,24 @@
         <div class="card pedido-card" id="pedido-<%= pedido._id %>">
 
           <div>
+
             <div class="pedido-header">
-              <h2>Pedido #<%= pedido.idPedido %></h2>
+
+              <h2>
+                Pedido #<%= pedido.idPedido %>
+              </h2>
 
               <span class="status">
                 <%= pedido.status %>
               </span>
+
             </div>
 
             <div class="grid">
 
               <div>
                 <div class="label">Cliente</div>
+
                 <div class="value">
                   <%= pedido.cliente?.nome || "Não informado" %>
                 </div>
@@ -332,6 +368,7 @@
 
               <div>
                 <div class="label">Garçom</div>
+
                 <div class="value">
                   <%= pedido.garcom?.nome || "Não informado" %>
                 </div>
@@ -339,6 +376,7 @@
 
               <div>
                 <div class="label">Mesa</div>
+
                 <div class="value">
                   <%= pedido.mesa?.numero || "Não informado" %>
                 </div>
@@ -346,6 +384,7 @@
 
               <div>
                 <div class="label">Item</div>
+
                 <div class="value">
                   <%= pedido.itens?.[0]?.itemCardapio?.nome || "Não informado" %>
                 </div>
@@ -353,6 +392,7 @@
 
               <div>
                 <div class="label">Total</div>
+
                 <div class="value">
                   R$ <%= pedido.total || 0 %>
                 </div>
@@ -360,12 +400,14 @@
 
               <div>
                 <div class="label">Observação</div>
+
                 <div class="value">
                   <%= pedido.observacao || "Sem observações" %>
                 </div>
               </div>
 
             </div>
+
           </div>
 
           <div class="actions">
@@ -378,10 +420,16 @@
               Editar
             </a>
 
-            <form method="POST" action="/excluir/<%= pedido._id %>">
+            <form 
+              method="POST" 
+              action="/excluir/<%= pedido._id %>"
+              onsubmit="return confirmarExclusao(event)"
+            >
+
               <button class="btn-danger" type="submit">
                 Excluir
               </button>
+
             </form>
 
           </div>
@@ -395,15 +443,41 @@
   </main>
 
   <script>
+
     function togglePedidos() {
+
       const lista = document.getElementById("listaPedidos");
 
       if (lista.style.display === "flex") {
+
         lista.style.display = "none";
+
       } else {
+
         lista.style.display = "flex";
+
       }
+
     }
+
+    function confirmarExclusao(event) {
+
+      const confirmar = confirm(
+        "Tem certeza que deseja excluir este pedido?"
+      );
+
+      if (!confirmar) {
+
+        event.preventDefault();
+
+        return false;
+
+      }
+
+      return true;
+
+    }
+
   </script>
 
 </body>
